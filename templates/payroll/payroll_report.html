@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-3">Monthly Payroll Report</h2>
+
+<div class="card p-4 mb-4 card-box">
+    <form method="get">
+        <div class="row">
+            <div class="col-md-4">
+                <label>Month</label>
+                <input type="number" name="month" class="form-control" min="1" max="12" required value="{{ selected_month }}">
+            </div>
+            <div class="col-md-4">
+                <label>Year</label>
+                <input type="number" name="year" class="form-control" required value="{{ selected_year }}">
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary me-2">Generate</button>
+                {% if payroll_data %}
+                <a href="{% url 'export_payroll_excel' %}?month={{ selected_month }}&year={{ selected_year }}" class="btn btn-success">
+                    Export Excel
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </form>
+</div>
+
+{% if payroll_data %}
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Employee Code</th>
+            <th>Name</th>
+            <th>Present Days</th>
+            <th>Absent Days</th>
+            <th>Gross Salary</th>
+            <th>Net Salary</th>
+            <th>Salary Slip</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in payroll_data %}
+        <tr>
+            <td>{{ item.employee.employee_code }}</td>
+            <td>{{ item.employee.name }}</td>
+            <td>{{ item.present_days }}</td>
+            <td>{{ item.absent_days }}</td>
+            <td>{{ item.gross_salary }}</td>
+            <td>{{ item.net_salary }}</td>
+            <td>
+                <a href="{% url 'salary_slip_pdf' item.employee.id %}?month={{ selected_month }}&year={{ selected_year }}" class="btn btn-danger btn-sm">
+                    PDF Slip
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

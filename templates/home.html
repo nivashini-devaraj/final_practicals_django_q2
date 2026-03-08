@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card card-box p-4 mb-4">
+            <h3>Welcome Admin</h3>
+            <p>This is your Employee Payroll & Attendance dashboard.</p>
+            <p><strong>Total Employees:</strong> {{ employee_count }}</p>
+            <p><strong>Total Attendance Records:</strong> {{ attendance_count }}</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-box p-4 mb-4">
+            <h4>Quick Links</h4>
+            <a href="{% url 'employee_add' %}" class="btn btn-primary mb-2">Add Employee</a>
+            <a href="{% url 'attendance_add' %}" class="btn btn-success mb-2">Mark Attendance</a>
+            <a href="{% url 'payroll_report' %}" class="btn btn-warning mb-2">View Payroll</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

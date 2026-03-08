@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Salary Slip</title>
+    <style>
+        body {
+            font-family: Helvetica, sans-serif;
+            font-size: 14px;
+        }
+        h2, h3 {
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Employee Salary Slip</h2>
+    <h3>{{ data.month }}/{{ data.year }}</h3>
+
+    <p><strong>Employee Name:</strong> {{ data.employee.name }}</p>
+    <p><strong>Employee Code:</strong> {{ data.employee.employee_code }}</p>
+    <p><strong>Department:</strong> {{ data.employee.department }}</p>
+    <p><strong>Designation:</strong> {{ data.employee.designation }}</p>
+
+    <table>
+        <tr>
+            <th>Total Days</th>
+            <td>{{ data.total_days }}</td>
+        </tr>
+        <tr>
+            <th>Present Days</th>
+            <td>{{ data.present_days }}</td>
+        </tr>
+        <tr>
+            <th>Absent Days</th>
+            <td>{{ data.absent_days }}</td>
+        </tr>
+        <tr>
+            <th>Gross Salary</th>
+            <td>{{ data.gross_salary }}</td>
+        </tr>
+        <tr>
+            <th>Net Salary</th>
+            <td>{{ data.net_salary }}</td>
+        </tr>
+    </table>
+</body>
+</html>
